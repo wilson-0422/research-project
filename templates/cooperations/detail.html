@@ -1,0 +1,37 @@
+{{define "cooperations/detail.html"}}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>合作详情 - 高校科研课题管理平台</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    {{template "partials/header.html" .}}
+    <main class="container">
+        <div class="page-header">
+            <h2>{{.Cooperation.EnterpriseName}}</h2>
+            <a href="/cooperations" class="btn btn-outline">返回列表</a>
+        </div>
+        <div class="detail-card">
+            <div class="detail-grid">
+                <div class="detail-item"><span class="detail-label">关联项目</span><span class="detail-value"><a href="/projects/{{.Cooperation.ProjectID}}">{{.Cooperation.ProjectName}}</a></span></div>
+                <div class="detail-item"><span class="detail-label">合作类型</span><span class="detail-value">{{.Cooperation.CooperationType}}</span></div>
+                <div class="detail-item"><span class="detail-label">联系人</span><span class="detail-value">{{.Cooperation.ContactPerson}}</span></div>
+                <div class="detail-item"><span class="detail-label">联系电话</span><span class="detail-value">{{.Cooperation.ContactPhone}}</span></div>
+                <div class="detail-item"><span class="detail-label">开始日期</span><span class="detail-value">{{.Cooperation.StartDate}}</span></div>
+                <div class="detail-item"><span class="detail-label">结束日期</span><span class="detail-value">{{.Cooperation.EndDate}}</span></div>
+                <div class="detail-item"><span class="detail-label">状态</span><span class="detail-value"><span class="badge badge-{{if eq .Cooperation.Status "合作中"}}green{{else if eq .Cooperation.Status "已完成"}}blue{{else}}yellow{{end}}">{{.Cooperation.Status}}</span></span></div>
+                <div class="detail-item"><span class="detail-label">创建时间</span><span class="detail-value">{{.Cooperation.CreatedAt}}</span></div>
+            </div>
+            <div class="detail-desc">
+                <h4>合作描述</h4>
+                <p>{{.Cooperation.Description}}</p>
+            </div>
+        </div>
+    </main>
+    {{template "partials/footer.html" .}}
+</body>
+</html>
+{{end}}

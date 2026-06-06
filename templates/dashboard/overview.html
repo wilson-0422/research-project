@@ -1,0 +1,117 @@
+{{define "dashboard/overview.html"}}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>综合看板 - 高校科研课题管理平台</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    {{template "partials/header.html" .}}
+    <main class="container">
+        <h2>综合看板</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value">{{.ProjectCount}}</div>
+                <div class="stat-label">科研项目</div>
+            </div>
+            <div class="stat-card stat-green">
+                <div class="stat-value">{{printf "%.0f" .TotalIncome}}</div>
+                <div class="stat-label">经费收入(元)</div>
+            </div>
+            <div class="stat-card stat-red">
+                <div class="stat-value">{{printf "%.0f" .TotalExpense}}</div>
+                <div class="stat-label">经费支出(元)</div>
+            </div>
+            <div class="stat-card stat-blue">
+                <div class="stat-value">{{printf "%.0f" .Balance}}</div>
+                <div class="stat-label">经费余额(元)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">{{.PaperCount}}</div>
+                <div class="stat-label">论文成果</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">{{.PatentCount}}</div>
+                <div class="stat-label">专利申报</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">{{.ExperimentCount}}</div>
+                <div class="stat-label">实验记录</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">{{.CooperationCount}}</div>
+                <div class="stat-label">校企合作</div>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="panel">
+                <h3>项目状态分布</h3>
+                <div class="status-bars">
+                    <div class="status-bar-item">
+                        <span class="status-bar-label">进行中</span>
+                        <div class="status-bar-track"><div class="status-bar-fill bg-blue" style="width: {{if .ProjectCount}}{{mul 20 .OngoingCount}}{{end}}%"></div></div>
+                        <span class="status-bar-value">{{.OngoingCount}}</span>
+                    </div>
+                    <div class="status-bar-item">
+                        <span class="status-bar-label">已结题</span>
+                        <div class="status-bar-track"><div class="status-bar-fill bg-green" style="width: {{if .ProjectCount}}{{mul 20 .CompletedCount}}{{end}}%"></div></div>
+                        <span class="status-bar-value">{{.CompletedCount}}</span>
+                    </div>
+                    <div class="status-bar-item">
+                        <span class="status-bar-label">暂停</span>
+                        <div class="status-bar-track"><div class="status-bar-fill bg-yellow" style="width: {{if .ProjectCount}}{{mul 20 .PausedCount}}{{end}}%"></div></div>
+                        <span class="status-bar-value">{{.PausedCount}}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>各院系项目分布</h3>
+                <table class="table table-sm">
+                    <thead>
+                        <tr><th>院系</th><th>项目数</th></tr>
+                    </thead>
+                    <tbody>
+                    {{range $dept, $count := .DeptStats}}
+                        <tr><td>{{$dept}}</td><td>{{$count}}</td></tr>
+                    {{end}}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>近期项目</h3>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>项目名称</th>
+                        <th>负责人</th>
+                        <th>院系</th>
+                        <th>状态</th>
+                        <th>预算</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {{range .RecentProjects}}
+                    <tr>
+                        <td>{{.Name}}</td>
+                        <td>{{.PrincipalInvestigator}}</td>
+                        <td>{{.Department}}</td>
+                        <td><span class="badge badge-{{if eq .Status "进行中"}}blue{{else if eq .Status "已结题"}}green{{else if eq .Status "暂停"}}yellow{{else}}red{{end}}">{{.Status}}</span></td>
+                        <td>{{printf "%.0f" .Budget}}</td>
+                        <td><a href="/projects/{{.ID}}" class="btn btn-sm">查看</a></td>
+                    </tr>
+                {{end}}
+                </tbody>
+            </table>
+        </div>
+    </main>
+    {{template "partials/footer.html" .}}
+</body>
+</html>
+{{end}}

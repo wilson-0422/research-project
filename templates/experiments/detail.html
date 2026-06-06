@@ -1,0 +1,38 @@
+{{define "experiments/detail.html"}}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>实验详情 - 高校科研课题管理平台</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    {{template "partials/header.html" .}}
+    <main class="container">
+        <div class="page-header">
+            <h2>{{.Experiment.Name}}</h2>
+            <a href="/experiments" class="btn btn-outline">返回列表</a>
+        </div>
+        <div class="detail-card">
+            <div class="detail-grid">
+                <div class="detail-item"><span class="detail-label">关联项目</span><span class="detail-value"><a href="/projects/{{.Experiment.ProjectID}}">{{.Experiment.ProjectName}}</a></span></div>
+                <div class="detail-item"><span class="detail-label">实验人员</span><span class="detail-value">{{.Experiment.Researcher}}</span></div>
+                <div class="detail-item"><span class="detail-label">实验日期</span><span class="detail-value">{{.Experiment.Date}}</span></div>
+                <div class="detail-item"><span class="detail-label">状态</span><span class="detail-value"><span class="badge badge-{{if eq .Experiment.Status "已完成"}}green{{else if eq .Experiment.Status "进行中"}}blue{{else}}yellow{{end}}">{{.Experiment.Status}}</span></span></div>
+                <div class="detail-item"><span class="detail-label">创建时间</span><span class="detail-value">{{.Experiment.CreatedAt}}</span></div>
+            </div>
+            <div class="detail-desc">
+                <h4>实验描述</h4>
+                <p>{{.Experiment.Description}}</p>
+            </div>
+            <div class="detail-desc">
+                <h4>实验结果</h4>
+                <p>{{.Experiment.Results}}</p>
+            </div>
+        </div>
+    </main>
+    {{template "partials/footer.html" .}}
+</body>
+</html>
+{{end}}

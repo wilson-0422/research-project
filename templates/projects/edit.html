@@ -1,0 +1,73 @@
+{{define "projects/edit.html"}}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>编辑项目 - 高校科研课题管理平台</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    {{template "partials/header.html" .}}
+    <main class="container">
+        <div class="page-header">
+            <h2>编辑项目</h2>
+            <a href="/projects" class="btn btn-outline">返回列表</a>
+        </div>
+        {{if .Error}}
+        <div class="alert alert-error">{{.Error}}</div>
+        {{end}}
+        <form method="POST" action="/projects/{{.Project.ID}}/edit" class="form-card">
+            <div class="form-group">
+                <label>项目名称 <span class="required">*</span></label>
+                <input type="text" name="name" required value="{{.Project.Name}}">
+            </div>
+            <div class="form-group">
+                <label>项目描述</label>
+                <textarea name="description" rows="4">{{.Project.Description}}</textarea>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>负责人 <span class="required">*</span></label>
+                    <input type="text" name="principal_investigator" required value="{{.Project.PrincipalInvestigator}}">
+                </div>
+                <div class="form-group">
+                    <label>所属院系</label>
+                    <input type="text" name="department" value="{{.Project.Department}}">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>项目状态</label>
+                    <select name="status">
+                        <option value="进行中" {{if eq .Project.Status "进行中"}}selected{{end}}>进行中</option>
+                        <option value="已结题" {{if eq .Project.Status "已结题"}}selected{{end}}>已结题</option>
+                        <option value="暂停" {{if eq .Project.Status "暂停"}}selected{{end}}>暂停</option>
+                        <option value="已取消" {{if eq .Project.Status "已取消"}}selected{{end}}>已取消</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>预算(元)</label>
+                    <input type="number" name="budget" step="0.01" value="{{.Project.Budget}}">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>开始日期 <span class="required">*</span></label>
+                    <input type="date" name="start_date" required value="{{.Project.StartDate}}">
+                </div>
+                <div class="form-group">
+                    <label>结束日期</label>
+                    <input type="date" name="end_date" value="{{.Project.EndDate}}">
+                </div>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">保存修改</button>
+                <a href="/projects/{{.Project.ID}}" class="btn btn-outline">取消</a>
+            </div>
+        </form>
+    </main>
+    {{template "partials/footer.html" .}}
+</body>
+</html>
+{{end}}

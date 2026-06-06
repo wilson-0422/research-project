@@ -1,0 +1,69 @@
+{{define "experiments/create.html"}}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新增实验记录 - 高校科研课题管理平台</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    {{template "partials/header.html" .}}
+    <main class="container">
+        <div class="page-header">
+            <h2>新增实验记录</h2>
+            <a href="/experiments" class="btn btn-outline">返回列表</a>
+        </div>
+        {{if .Error}}
+        <div class="alert alert-error">{{.Error}}</div>
+        {{end}}
+        <form method="POST" action="/experiments" class="form-card">
+            <div class="form-group">
+                <label>关联项目 <span class="required">*</span></label>
+                <select name="project_id" required>
+                    <option value="">请选择项目</option>
+                    {{range .Projects}}
+                    <option value="{{.ID}}">{{.Name}}</option>
+                    {{end}}
+                </select>
+            </div>
+            <div class="form-group">
+                <label>实验名称 <span class="required">*</span></label>
+                <input type="text" name="name" required placeholder="请输入实验名称">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>实验人员</label>
+                    <input type="text" name="researcher" placeholder="请输入实验人员">
+                </div>
+                <div class="form-group">
+                    <label>实验日期 <span class="required">*</span></label>
+                    <input type="date" name="date" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>实验状态</label>
+                <select name="status">
+                    <option value="进行中">进行中</option>
+                    <option value="已完成">已完成</option>
+                    <option value="暂停">暂停</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>实验描述</label>
+                <textarea name="description" rows="4" placeholder="请输入实验描述"></textarea>
+            </div>
+            <div class="form-group">
+                <label>实验结果</label>
+                <textarea name="results" rows="3" placeholder="请输入实验结果"></textarea>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">提交</button>
+                <a href="/experiments" class="btn btn-outline">取消</a>
+            </div>
+        </form>
+    </main>
+    {{template "partials/footer.html" .}}
+</body>
+</html>
+{{end}}

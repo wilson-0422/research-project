@@ -1,0 +1,141 @@
+{{define "projects/detail.html"}}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.Title}} - 高校科研课题管理平台</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    {{template "partials/header.html" .}}
+    <main class="container">
+        <div class="page-header">
+            <h2>{{.Project.Name}}</h2>
+            <div>
+                <a href="/projects/{{.Project.ID}}/edit" class="btn btn-warning">编辑</a>
+                <a href="/projects" class="btn btn-outline">返回列表</a>
+            </div>
+        </div>
+
+        <div class="detail-card">
+            <div class="detail-grid">
+                <div class="detail-item"><span class="detail-label">负责人</span><span class="detail-value">{{.Project.PrincipalInvestigator}}</span></div>
+                <div class="detail-item"><span class="detail-label">所属院系</span><span class="detail-value">{{.Project.Department}}</span></div>
+                <div class="detail-item"><span class="detail-label">状态</span><span class="detail-value"><span class="badge badge-{{if eq .Project.Status "进行中"}}blue{{else if eq .Project.Status "已结题"}}green{{else if eq .Project.Status "暂停"}}yellow{{else}}red{{end}}">{{.Project.Status}}</span></span></div>
+                <div class="detail-item"><span class="detail-label">预算</span><span class="detail-value">{{printf "%.0f" .Project.Budget}} 元</span></div>
+                <div class="detail-item"><span class="detail-label">开始日期</span><span class="detail-value">{{.Project.StartDate}}</span></div>
+                <div class="detail-item"><span class="detail-label">结束日期</span><span class="detail-value">{{.Project.EndDate}}</span></div>
+            </div>
+            <div class="detail-desc">
+                <h4>项目描述</h4>
+                <p>{{.Project.Description}}</p>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <div class="tab-headers">
+                <button class="tab-header active" onclick="switchTab(event, 'tab-funds')">经费记录</button>
+                <button class="tab-header" onclick="switchTab(event, 'tab-experiments')">实验记录</button>
+                <button class="tab-header" onclick="switchTab(event, 'tab-papers')">论文成果</button>
+                <button class="tab-header" onclick="switchTab(event, 'tab-patents')">专利申报</button>
+                <button class="tab-header" onclick="switchTab(event, 'tab-cooperations')">校企合作</button>
+            </div>
+
+            <div id="tab-funds" class="tab-content active">
+                <table class="table table-sm">
+                    <thead><tr><th>类型</th><th>分类</th><th>金额</th><th>说明</th><th>日期</th></tr></thead>
+                    <tbody>
+                    {{range .Funds}}
+                    <tr>
+                        <td><span class="badge badge-{{if eq .Type "收入"}}green{{else}}red{{end}}">{{.Type}}</span></td>
+                        <td>{{.Category}}</td>
+                        <td>{{printf "%.0f" .Amount}}</td>
+                        <td>{{.Description}}</td>
+                        <td>{{.Date}}</td>
+                    </tr>
+                    {{else}}
+                    <tr><td colspan="5" class="empty">暂无经费记录</td></tr>
+                    {{end}}
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="tab-experiments" class="tab-content">
+                <table class="table table-sm">
+                    <thead><tr><th>实验名称</th><th>实验人员</th><th>日期</th><th>状态</th><th>结果</th></tr></thead>
+                    <tbody>
+                    {{range .Experiments}}
+                    <tr>
+                        <td><a href="/experiments/{{.ID}}">{{.Name}}</a></td>
+                        <td>{{.Researcher}}</td>
+                        <td>{{.Date}}</td>
+                        <td><span class="badge badge-{{if eq .Status "已完成"}}green{{else}}blue{{end}}">{{.Status}}</span></td>
+                        <td>{{.Results}}</td>
+                    </tr>
+                    {{else}}
+                    <tr><td colspan="5" class="empty">暂无实验记录</td></tr>
+                    {{end}}
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="tab-papers" class="tab-content">
+                <table class="table table-sm">
+                    <thead><tr><th>论文标题</th><th>作者</th><th>期刊</th><th>状态</th></tr></thead>
+                    <tbody>
+                    {{range .Papers}}
+                    <tr>
+                        <td><a href="/papers/{{.ID}}">{{.Title}}</a></td>
+                        <td>{{.Authors}}</td>
+                        <td>{{.Journal}}</td>
+                        <td><span class="badge badge-{{if eq .Status "已发表"}}green{{else if eq .Status "投稿中"}}blue{{else}}yellow{{end}}">{{.Status}}</span></td>
+                    </tr>
+                    {{else}}
+                    <tr><td colspan="4" class="empty">暂无论文成果</td></tr>
+                    {{end}}
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="tab-patents" class="tab-content">
+                <table class="table table-sm">
+                    <thead><tr><th>专利名称</th><th>类型</th><th>发明人</th><th>状态</th></tr></thead>
+                    <tbody>
+                    {{range .Patents}}
+                    <tr>
+                        <td><a href="/patents/{{.ID}}">{{.Name}}</a></td>
+                        <td>{{.Type}}</td>
+                        <td>{{.Inventors}}</td>
+                        <td><span class="badge badge-{{if eq .Status "已授权"}}green{{else if eq .Status "实质审查"}}blue{{else}}yellow{{end}}">{{.Status}}</span></td>
+                    </tr>
+                    {{else}}
+                    <tr><td colspan="4" class="empty">暂无专利记录</td></tr>
+                    {{end}}
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="tab-cooperations" class="tab-content">
+                <table class="table table-sm">
+                    <thead><tr><th>企业名称</th><th>合作类型</th><th>联系人</th><th>状态</th></tr></thead>
+                    <tbody>
+                    {{range .Cooperations}}
+                    <tr>
+                        <td><a href="/cooperations/{{.ID}}">{{.EnterpriseName}}</a></td>
+                        <td>{{.CooperationType}}</td>
+                        <td>{{.ContactPerson}}</td>
+                        <td><span class="badge badge-{{if eq .Status "合作中"}}green{{else if eq .Status "已完成"}}blue{{else}}yellow{{end}}">{{.Status}}</span></td>
+                    </tr>
+                    {{else}}
+                    <tr><td colspan="4" class="empty">暂无合作记录</td></tr>
+                    {{end}}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+    {{template "partials/footer.html" .}}
+</body>
+</html>
+{{end}}

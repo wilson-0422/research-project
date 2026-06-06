@@ -1,0 +1,35 @@
+{{define "funds/detail.html"}}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>经费详情 - 高校科研课题管理平台</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    {{template "partials/header.html" .}}
+    <main class="container">
+        <div class="page-header">
+            <h2>经费详情</h2>
+            <a href="/funds" class="btn btn-outline">返回列表</a>
+        </div>
+        <div class="detail-card">
+            <div class="detail-grid">
+                <div class="detail-item"><span class="detail-label">关联项目</span><span class="detail-value"><a href="/projects/{{.Fund.ProjectID}}">{{.Fund.ProjectName}}</a></span></div>
+                <div class="detail-item"><span class="detail-label">类型</span><span class="detail-value"><span class="badge badge-{{if eq .Fund.Type "收入"}}green{{else}}red{{end}}">{{.Fund.Type}}</span></span></div>
+                <div class="detail-item"><span class="detail-label">金额</span><span class="detail-value">{{printf "%.0f" .Fund.Amount}} 元</span></div>
+                <div class="detail-item"><span class="detail-label">分类</span><span class="detail-value">{{.Fund.Category}}</span></div>
+                <div class="detail-item"><span class="detail-label">日期</span><span class="detail-value">{{.Fund.Date}}</span></div>
+                <div class="detail-item"><span class="detail-label">创建时间</span><span class="detail-value">{{.Fund.CreatedAt}}</span></div>
+            </div>
+            <div class="detail-desc">
+                <h4>说明</h4>
+                <p>{{.Fund.Description}}</p>
+            </div>
+        </div>
+    </main>
+    {{template "partials/footer.html" .}}
+</body>
+</html>
+{{end}}

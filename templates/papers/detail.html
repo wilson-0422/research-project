@@ -1,0 +1,32 @@
+{{define "papers/detail.html"}}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>论文详情 - 高校科研课题管理平台</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    {{template "partials/header.html" .}}
+    <main class="container">
+        <div class="page-header">
+            <h2>{{.Paper.Title}}</h2>
+            <a href="/papers" class="btn btn-outline">返回列表</a>
+        </div>
+        <div class="detail-card">
+            <div class="detail-grid">
+                <div class="detail-item"><span class="detail-label">关联项目</span><span class="detail-value"><a href="/projects/{{.Paper.ProjectID}}">{{.Paper.ProjectName}}</a></span></div>
+                <div class="detail-item"><span class="detail-label">作者</span><span class="detail-value">{{.Paper.Authors}}</span></div>
+                <div class="detail-item"><span class="detail-label">期刊</span><span class="detail-value">{{.Paper.Journal}}</span></div>
+                <div class="detail-item"><span class="detail-label">发表日期</span><span class="detail-value">{{.Paper.PublishDate}}</span></div>
+                <div class="detail-item"><span class="detail-label">DOI</span><span class="detail-value">{{.Paper.DOI}}</span></div>
+                <div class="detail-item"><span class="detail-label">状态</span><span class="detail-value"><span class="badge badge-{{if eq .Paper.Status "已发表"}}green{{else if eq .Paper.Status "投稿中"}}blue{{else}}yellow{{end}}">{{.Paper.Status}}</span></span></div>
+                <div class="detail-item"><span class="detail-label">创建时间</span><span class="detail-value">{{.Paper.CreatedAt}}</span></div>
+            </div>
+        </div>
+    </main>
+    {{template "partials/footer.html" .}}
+</body>
+</html>
+{{end}}

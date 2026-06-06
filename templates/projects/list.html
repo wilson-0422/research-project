@@ -1,0 +1,55 @@
+{{define "projects/list.html"}}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>项目管理 - 高校科研课题管理平台</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    {{template "partials/header.html" .}}
+    <main class="container">
+        <div class="page-header">
+            <h2>项目管理</h2>
+            <a href="/projects/create" class="btn btn-primary">新建项目</a>
+        </div>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>项目名称</th>
+                    <th>负责人</th>
+                    <th>院系</th>
+                    <th>状态</th>
+                    <th>起止日期</th>
+                    <th>预算(元)</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+            {{range .Projects}}
+            <tr>
+                <td><a href="/projects/{{.ID}}">{{.Name}}</a></td>
+                <td>{{.PrincipalInvestigator}}</td>
+                <td>{{.Department}}</td>
+                <td><span class="badge badge-{{if eq .Status "进行中"}}blue{{else if eq .Status "已结题"}}green{{else if eq .Status "暂停"}}yellow{{else}}red{{end}}">{{.Status}}</span></td>
+                <td>{{.StartDate}} ~ {{.EndDate}}</td>
+                <td>{{printf "%.0f" .Budget}}</td>
+                <td>
+                    <a href="/projects/{{.ID}}" class="btn btn-sm">查看</a>
+                    <a href="/projects/{{.ID}}/edit" class="btn btn-sm btn-warning">编辑</a>
+                    <form method="POST" action="/projects/{{.ID}}/delete" style="display:inline" onsubmit="return confirm('确认删除该项目？')">
+                        <button type="submit" class="btn btn-sm btn-danger">删除</button>
+                    </form>
+                </td>
+            </tr>
+            {{else}}
+            <tr><td colspan="7" class="empty">暂无项目数据</td></tr>
+            {{end}}
+            </tbody>
+        </table>
+    </main>
+    {{template "partials/footer.html" .}}
+</body>
+</html>
+{{end}}

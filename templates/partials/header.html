@@ -1,0 +1,26 @@
+{{define "partials/header.html"}}
+<header class="header">
+    <nav class="nav">
+        <div class="nav-brand">
+            <a href="/">高校科研课题管理平台</a>
+        </div>
+        <div class="nav-links">
+            <a href="/">综合看板</a>
+            <a href="/projects">项目管理</a>
+            <a href="/funds">经费管理</a>
+            <a href="/experiments">实验记录</a>
+            <a href="/papers">论文成果</a>
+            <a href="/patents">专利申报</a>
+            <a href="/cooperations">校企合作</a>
+        </div>
+        <div class="nav-user">
+            {{if .username}}
+            <span class="user-name">{{.userName}}</span>
+            <a href="/logout" class="btn btn-sm">退出</a>
+            {{else}}
+            <a href="/login" class="btn btn-sm btn-primary">登录</a>
+            {{end}}
+        </div>
+    </nav>
+</header>
+{{end}}
